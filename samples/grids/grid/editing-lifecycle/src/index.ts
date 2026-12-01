@@ -4,8 +4,12 @@ import NwindData from './NwindData.json';
 import { IgcGridEditEventArgs, IgcGridEditDoneEventArgs } from 'igniteui-webcomponents-grids/grids';
 
 import "igniteui-webcomponents-grids/grids/themes/light/bootstrap.css";
+import "igniteui-webcomponents/themes/light/bootstrap.css";
+import { defineComponents, IgcButtonComponent, IgcSwitchComponent } from "igniteui-webcomponents";
 
 import "./index.css";
+
+defineComponents(IgcButtonComponent, IgcSwitchComponent);
 
 export class Sample {
 
@@ -48,7 +52,7 @@ export class Sample {
 
 
     private logEvent(text: string, event?: CustomEvent<IgcGridEditEventArgs>): void {
-        if (event && document.querySelector<HTMLInputElement>(`.editing-controls input[name="${event.type}"]`)?.checked) {
+        if (event && (document.querySelector(`.editing-controls igc-switch[name="${event.type}"]`) as IgcSwitchComponent | null)?.checked) {
             event.detail.cancel = true;
             text += " (canceled)";
         }
@@ -58,7 +62,7 @@ export class Sample {
     }
 
     public webGridRowEditEnter(args: CustomEvent<IgcGridEditEventArgs>): void {
-        this.logEvent(`=> 'rowEditEnter' with 'RowID':${args.detail.rowID}`, args);
+        this.logEvent(`=> 'rowEditEnter' with 'RowKey':${args.detail.rowKey}`, args);
     }
 
     public webGridRowEdit(args: CustomEvent<IgcGridEditEventArgs>): void {

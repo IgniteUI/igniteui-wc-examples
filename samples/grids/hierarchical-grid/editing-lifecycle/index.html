@@ -19,10 +19,10 @@
 <div class="container sample ig-typography">
 
     <div class="editing-controls" role="group" aria-label="Editing event cancellation">
-        <label><input type="checkbox" role="switch" name="rowEditEnter"> cancel rowEditEnter</label>
-        <label><input type="checkbox" role="switch" name="cellEditEnter"> cancel cellEditEnter</label>
-        <label><input type="checkbox" role="switch" name="cellEdit"> cancel cellEdit</label>
-        <label><input type="checkbox" role="switch" name="rowEdit"> cancel rowEdit</label>
+        <igc-switch name="rowEditEnter">cancel rowEditEnter</igc-switch>
+        <igc-switch name="cellEditEnter">cancel cellEditEnter</igc-switch>
+        <igc-switch name="cellEdit">cancel cellEdit</igc-switch>
+        <igc-switch name="rowEdit">cancel rowEdit</igc-switch>
     </div>
     <div class="editing-layout">
         <igc-hierarchical-grid
@@ -88,7 +88,7 @@
         </igc-hierarchical-grid>
         <section class="event-panel" aria-labelledby="event-log-title">
             <header><span id="event-log-title">Events execution sequence</span>
-                <button id="clear-log" type="button"><span aria-hidden="true">&times;</span> Clear log</button>
+                <igc-button id="clear-log" variant="flat"><span aria-hidden="true">&times;</span>&nbsp;Clear log</igc-button>
             </header>
             <div id="event-log" role="log" aria-labelledby="event-log-title" tabindex="0"></div>
         </section>

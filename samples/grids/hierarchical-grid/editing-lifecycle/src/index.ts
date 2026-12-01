@@ -4,8 +4,12 @@ import SingersData from './SingersData.json';
 import { IgcGridEditEventArgs, IgcGridEditDoneEventArgs } from 'igniteui-webcomponents-grids/grids';
 
 import "igniteui-webcomponents-grids/grids/themes/light/bootstrap.css";
+import "igniteui-webcomponents/themes/light/bootstrap.css";
+import { defineComponents, IgcButtonComponent, IgcSwitchComponent } from "igniteui-webcomponents";
 
 import "./index.css";
+
+defineComponents(IgcButtonComponent, IgcSwitchComponent);
 
 export class Sample {
 
@@ -24,6 +28,7 @@ export class Sample {
         this.webHierarchicalGridRowEditExit = this.webHierarchicalGridRowEditExit.bind(this);
         this.webHierarchicalGridCellEditEnter = this.webHierarchicalGridCellEditEnter.bind(this);
         this.webHierarchicalGridCellEdit = this.webHierarchicalGridCellEdit.bind(this);
+        this.webHierarchicalGridCellEditDone = this.webHierarchicalGridCellEditDone.bind(this);
         this.webHierarchicalGridCellEditExit = this.webHierarchicalGridCellEditExit.bind(this);
         var rowIsland = this.rowIsland = document.getElementById('rowIsland') as IgcRowIslandComponent;
         this.webRowIslandGridRowEditEnter = this.webRowIslandGridRowEditEnter.bind(this);
@@ -32,6 +37,7 @@ export class Sample {
         this.webRowIslandGridRowEditExit = this.webRowIslandGridRowEditExit.bind(this);
         this.webRowIslandGridCellEditEnter = this.webRowIslandGridCellEditEnter.bind(this);
         this.webRowIslandGridCellEdit = this.webRowIslandGridCellEdit.bind(this);
+        this.webRowIslandGridCellEditDone = this.webRowIslandGridCellEditDone.bind(this);
         this.webRowIslandGridCellEditExit = this.webRowIslandGridCellEditExit.bind(this);
 
         this._bind = () => {
@@ -42,6 +48,7 @@ export class Sample {
             hierarchicalGrid.addEventListener("rowEditExit", this.webHierarchicalGridRowEditExit);
             hierarchicalGrid.addEventListener("cellEditEnter", this.webHierarchicalGridCellEditEnter);
             hierarchicalGrid.addEventListener("cellEdit", this.webHierarchicalGridCellEdit);
+            hierarchicalGrid.addEventListener("cellEditDone", this.webHierarchicalGridCellEditDone);
             hierarchicalGrid.addEventListener("cellEditExit", this.webHierarchicalGridCellEditExit);
             rowIsland.addEventListener("rowEditEnter", this.webRowIslandGridRowEditEnter);
             rowIsland.addEventListener("rowEdit", this.webRowIslandGridRowEdit);
@@ -49,6 +56,7 @@ export class Sample {
             rowIsland.addEventListener("rowEditExit", this.webRowIslandGridRowEditExit);
             rowIsland.addEventListener("cellEditEnter", this.webRowIslandGridCellEditEnter);
             rowIsland.addEventListener("cellEdit", this.webRowIslandGridCellEdit);
+            rowIsland.addEventListener("cellEditDone", this.webRowIslandGridCellEditDone);
             rowIsland.addEventListener("cellEditExit", this.webRowIslandGridCellEditExit);
         }
         this._bind();
@@ -62,7 +70,7 @@ export class Sample {
 
 
     private logEvent(text: string, event?: CustomEvent<IgcGridEditEventArgs>): void {
-        if (event && document.querySelector<HTMLInputElement>(`.editing-controls input[name="${event.type}"]`)?.checked) {
+        if (event && (document.querySelector(`.editing-controls igc-switch[name="${event.type}"]`) as IgcSwitchComponent | null)?.checked) {
             event.detail.cancel = true;
             text += " (canceled)";
         }
@@ -72,7 +80,7 @@ export class Sample {
     }
 
     public webHierarchicalGridRowEditEnter(args: CustomEvent<IgcGridEditEventArgs>): void {
-        this.logEvent(`Hierarchical Grid => 'rowEditEnter' with 'RowID':${args.detail.rowID}`, args);
+        this.logEvent(`Hierarchical Grid => 'rowEditEnter' with 'RowKey':${args.detail.rowKey}`, args);
     }
 
     public webHierarchicalGridRowEdit(args: CustomEvent<IgcGridEditEventArgs>): void {
@@ -95,12 +103,16 @@ export class Sample {
         this.logEvent(`Hierarchical Grid => 'cellEdit' with 'newValue':${args.detail.newValue}`, args);
     }
 
+    public webHierarchicalGridCellEditDone(args: CustomEvent<IgcGridEditDoneEventArgs>): void {
+        this.logEvent(`Hierarchical Grid => 'cellEditDone'`);
+    }
+
     public webHierarchicalGridCellEditExit(args: CustomEvent<IgcGridEditDoneEventArgs>): void {
         this.logEvent(`Hierarchical Grid => 'cellEditExit'`);
     }
 
     public webRowIslandGridRowEditEnter(args: CustomEvent<IgcGridEditEventArgs>): void {
-        this.logEvent(`Row Island => 'rowEditEnter' with 'RowID':${args.detail.rowID}`, args);
+        this.logEvent(`Row Island => 'rowEditEnter' with 'RowKey':${args.detail.rowKey}`, args);
     }
 
     public webRowIslandGridRowEdit(args: CustomEvent<IgcGridEditEventArgs>): void {
@@ -121,6 +133,10 @@ export class Sample {
 
     public webRowIslandGridCellEdit(args: CustomEvent<IgcGridEditEventArgs>): void {
         this.logEvent(`Row Island => 'cellEdit' with 'newValue':${args.detail.newValue}`, args);
+    }
+
+    public webRowIslandGridCellEditDone(args: CustomEvent<IgcGridEditDoneEventArgs>): void {
+        this.logEvent(`Row Island => 'cellEditDone'`);
     }
 
     public webRowIslandGridCellEditExit(args: CustomEvent<IgcGridEditDoneEventArgs>): void {
