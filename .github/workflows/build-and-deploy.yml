@@ -1,9 +1,10 @@
-
-#
-# Prerequisites – igniteui-actions repo:
-#   - A workflow that handles event_type 'wc-samples-cd' (add one, or confirm the correct event name).
-
 name: Build and Deploy - WC Samples EN
+
+# Builds the Web Components samples browser and hands it to IgniteUI/igniteui-actions, which deploys it to
+# S3 behind CloudFront: vnext to staging, master to production. A manual run ("Use workflow
+# from") builds and deploys the branch it runs on; other branches build but do not deploy.
+# igniteui-actions deploys the same build to the English and the Japanese sites.
+
 permissions:
   contents: read
 
@@ -13,13 +14,11 @@ on:
       - vnext
       - master
   workflow_dispatch:
-    inputs:
-      branch:
-        description: 'Branch to build and deploy (e.g. vnext)'
-        required: true
 
-env:
-  BRANCH_REF: ${{ github.event.inputs.branch && format('refs/heads/{0}', github.event.inputs.branch) || github.ref }}
+# One run per branch at a time, so a branch's pushes deploy in order.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -28,13 +27,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          ref: ${{ env.BRANCH_REF }}
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22.x'
 
@@ -80,44 +79,57 @@ jobs:
         env:
           BASE_PATH: /webcomponents-demos
 
-      # Package the contents of dist folder as a zip artifact
-      - name: Create zip artifact
+      # The deploy deletes from S3 whatever the build no longer has, so a broken build must not
+      # leave here. igniteui-actions checks it again before it uploads.
+      - name: Check the build produced the samples browser
         run: |
-          cd dist
-          zip -r ${{ github.workspace }}/WebComponentsSamples.zip ./
+          test -f dist/index.html || { echo "::error::dist/index.html is missing"; exit 1; }
+          grep -q '/webcomponents-demos/' dist/index.html || { echo "::error::dist is not built for /webcomponents-demos/"; exit 1; }
+          echo "$(find dist -name '*.html' | wc -l) pages, $(find dist -type f | wc -l) files"
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7
+      - name: Upload the site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: WebComponentsSamplesBrowser
-          path: WebComponentsSamples.zip
-          retention-days: 1
+          name: site-webcomponents-demos
+          path: dist
+          # igniteui-actions downloads it later, possibly after waiting for an earlier deploy.
+          retention-days: 7
+          if-no-files-found: error
+          include-hidden-files: true
+          # A re-run of this job finds the first attempt's artifact still on the run.
+          overwrite: true
 
-      - name: Get app token
+      # Only vnext (staging) and master (production) deploy. igniteui-actions checks this run
+      # again (repository, workflow, branch, commit) and decides the S3 folder from the app name.
+      - name: Get a token for igniteui-actions
+        if: github.ref == 'refs/heads/vnext' || github.ref == 'refs/heads/master'
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
-          app-id: ${{ secrets.IGNITEUI_GITHUB_APP_ID }}
+          client-id: ${{ secrets.IGNITEUI_GITHUB_APP_CLIENT_ID }}
           private-key: ${{ secrets.IGNITEUI_GITHUB_APP_PRIVATE_KEY }}
           owner: IgniteUI
           repositories: igniteui-actions
+          # A dispatch needs only this; without it the token gets every permission the App has.
+          permission-contents: write
 
-      - name: Trigger Deploy Workflow in IgniteUI Actions
-        uses: actions/github-script@v9
+      - name: Start the deploy in IgniteUI/igniteui-actions
+        if: github.ref == 'refs/heads/vnext' || github.ref == 'refs/heads/master'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          APP: webcomponents-demos
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           script: |
             await github.rest.repos.createDispatchEvent({
               owner: 'IgniteUI',
               repo: 'igniteui-actions',
-              event_type: 'wc-samples-cd',
+              event_type: 'igniteui-samples-s3-cd',
               client_payload: {
-                calling_branch: "${{ env.BRANCH_REF }}",
-                repository: "${{ github.repository }}",
-                run_id: "${{ github.run_id }}",
-                artifact_name: "WebComponentsSamplesBrowser",
-                ref: "${{ github.ref }}",
-                sha: "${{ github.sha }}",
-                branch: "${{ github.ref_name }}",
-              }
+                app: process.env.APP,
+                run_id: String(context.runId),
+                repository: context.repo.owner + '/' + context.repo.repo,
+                calling_branch: context.ref,
+                sha: context.sha,
+              },
             });
