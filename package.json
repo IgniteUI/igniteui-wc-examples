@@ -19,7 +19,7 @@
     "build:preview": "npm run build && npm run preview",
     "generate:code-viewer": "node scripts/generate-code-viewer.js",
     "update:ig": "node scripts/update-ig.js",
-    "check": "astro check",
+    "check": "node scripts/check-sample-files.js && astro check",
     "test:smoke": "playwright test"
   },
   "dependencies": {

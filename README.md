@@ -106,7 +106,7 @@ Opens [http://localhost:4200](http://localhost:4200) serving the `dist/` output 
    - `src/index.ts` — sample TypeScript entry point, exporting a class (e.g. `export class Sample { ... }`). Astro discovers samples by this file.
    - optionally `src/index.css` and any data or helper files the sample imports
 
-   Do **not** add `package.json`, `tsconfig.json` or `webpack.config.js` to the sample folder. The code-viewer generator builds them from [./scripts/sample-template](./scripts/sample-template), and adds the packages the sample imports to `package.json`. A Tailwind sample also keeps its `postcss.config.mjs` (and `tailwind.config.cjs`, if it has one) in the sample folder.
+   Do **not** add `package.json`, `tsconfig.json` or `webpack.config.js` to the sample folder. The code-viewer generator builds them from [./scripts/sample-template](./scripts/sample-template), and adds the packages the sample imports to `package.json`. A Tailwind sample also keeps its `postcss.config.mjs` (and `tailwind.config.cjs`, if it has one) in the sample folder. `npm run check`, which CI runs, fails on any other file at the top of a sample folder.
 
 4. Implement your sample in `src/index.ts`. Export the class but **do not** instantiate it at the module level — the browser app calls `new Sample()` automatically when the page loads.
 
@@ -146,7 +146,7 @@ npm install
 | `npm run preview` | Serve the `dist/` production build on port 4200 |
 | `npm run generate:code-viewer` | Regenerate `public/assets/code-viewer/**/*.json` |
 | `npm run update:ig` | Update Ignite UI package versions in the root and sample-template `package.json` files |
-| `npm run check` | Run Astro TypeScript type-checking |
+| `npm run check` | Fail on project files in sample folders, then run Astro TypeScript type-checking |
 
 ## Learn More
 

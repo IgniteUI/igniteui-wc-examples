@@ -30,7 +30,11 @@ Each sample folder, `samples/{group}/{component}/{name}/`, holds only the sample
 
 The project files (`package.json`, `tsconfig.json`, `webpack.config.js`) are not stored per sample. They come from
 [../scripts/sample-template/](../scripts/sample-template/) when `npm run generate:code-viewer` builds the files that the
-documentation opens in StackBlitz.
+documentation opens in StackBlitz. `npm run check` fails when a sample folder holds any other file at its top level.
+
+Many samples are exported from [igniteui-xplat-examples](https://github.com/IgniteUI/igniteui-xplat-examples), whose
+template is a full project. An export should bring only `index.html` and `src/`; if it adds project files to a sample
+folder, delete them.
 
 To run the samples locally, run `npm install` and `npm run dev` from the repository root. See the
 [root README](../README.md) for details.
