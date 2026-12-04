@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sample | Ignite UI | Web Components | infragistics</title>
+    <meta charset="UTF-8" />
+
+    <link rel="shortcut icon" href="https://dl.infragistics.com/x/img/browsers/wc.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Kanit&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium Web" />
+    <link rel="stylesheet" href="https://dl.infragistics.com/x/css/samples/shared.v8.css" />
+    <link rel="stylesheet" href="/src/index.css" type="text/css" />
+  </head>
+
+  <body>
+    <div id="root">
+      <div class="container ig-typography">
+        <div class="container fill">
+          <igc-hierarchical-grid
+            id="grid"
+            class="jazz-grid"
+            primary-key="ID"
+            row-height="54"
+            allow-filtering="true"
+            filter-mode="excelStyleFilter"
+            moving="true"
+            show-expand-all="true">
+            <igc-grid-toolbar>
+              <igc-grid-toolbar-title>Jazz artists catalogue</igc-grid-toolbar-title>
+              <igc-grid-toolbar-actions>
+                <igc-input id="artistSearch" class="artist-search" outlined placeholder="Search artist" aria-label="Search artist">
+                  <igc-icon slot="prefix" name="search" collection="material" aria-hidden="true"></igc-icon>
+                  <igc-icon-button id="clearSearch" slot="suffix" class="artist-search__clear" variant="flat" name="clear" collection="material" aria-label="Clear search" hidden></igc-icon-button>
+                </igc-input>
+              </igc-grid-toolbar-actions>
+            </igc-grid-toolbar>
+
+            <igc-column id="artist" field="Artist" header="Artist" width="206px" sortable="true"></igc-column>
+            <igc-column id="style" field="Style" header="Style" width="148px" sortable="true"></igc-column>
+            <igc-column field="Origin" header="Origin" width="188px" sortable="true"></igc-column>
+            <igc-column field="Debut" header="Debut" width="112px" sortable="true"></igc-column>
+            <igc-column id="status" field="Status" header="Status" width="124px" sortable="true"></igc-column>
+            <igc-column id="tourDates" field="TourStart" header="Tour Dates" data-type="date" width="216px" sortable="true"></igc-column>
+            <igc-column field="AlbumCount" header="Albums" data-type="number" width="132px" sortable="true"></igc-column>
+            <igc-column id="grammyAwards" field="GrammyWins" header="Grammy Awards" width="148px" filterable="false"></igc-column>
+            <igc-column id="monthlyListeners" field="MonthlyListeners" header="Monthly Listeners" width="184px" sortable="true"></igc-column>
+            <igc-column id="artistRating" field="Rating" header="Rating" width="174px" sortable="true"></igc-column>
+            <igc-column id="artistActions" header="Actions" width="100px" filterable="false"></igc-column>
+
+            <igc-row-island id="albums" child-data-key="Albums" primary-key="ID" row-height="54" allow-filtering="true" filter-mode="excelStyleFilter" moving="true" show-expand-all="true">
+              <igc-column id="album" field="Album" header="Album" width="286px" sortable="true"></igc-column>
+              <igc-column id="released" field="Released" header="Released" data-type="date" width="150px" sortable="true"></igc-column>
+              <igc-column id="award" field="Award" header="Awards" width="190px" sortable="true"></igc-column>
+              <igc-column id="albumDuration" field="Duration" header="Duration" data-type="number" width="130px" sortable="true"></igc-column>
+              <igc-column field="Tracks" header="Tracks" data-type="number" width="120px" sortable="true"></igc-column>
+              <igc-column id="albumRating" field="Rating" header="Rating" width="180px" sortable="true"></igc-column>
+              <igc-column id="format" field="Format" header="Format" width="210px" sortable="true"></igc-column>
+              <igc-column id="price" field="Price" header="Price" data-type="number" width="130px" sortable="true"></igc-column>
+              <igc-column id="sold" field="Sold" header="Sold" data-type="number" width="140px" sortable="true"></igc-column>
+              <igc-column id="albumActions" header="Actions" width="100px" filterable="false"></igc-column>
+
+              <igc-row-island id="songs" child-data-key="Songs" primary-key="ID" row-height="48" allow-filtering="true" filter-mode="excelStyleFilter" moving="true">
+                <igc-column id="number" field="Number" header="No." data-type="number" width="80px" sortable="true" filterable="false"></igc-column>
+                <igc-column id="title" field="Title" header="Title" width="210px" sortable="true"></igc-column>
+                <igc-column field="Composer" header="Composer" width="210px" sortable="true"></igc-column>
+                <igc-column id="type" field="Type" header="Type" width="154px" sortable="true"></igc-column>
+                <igc-column id="songDuration" field="Duration" header="Duration" data-type="number" width="110px" filterable="false"></igc-column>
+                <igc-column id="recorded" field="Recorded" header="Recorded" data-type="date" width="140px" sortable="true"></igc-column>
+                <igc-column id="popularity" field="Popularity" header="Popularity" width="192px" sortable="true"></igc-column>
+                <igc-column field="Plays" header="Plays" data-type="number" width="130px" sortable="true"></igc-column>
+                <igc-column id="songRating" field="Rating" header="Rating" width="176px" sortable="true"></igc-column>
+                <igc-column id="likes" field="Likes" header="Likes" width="110px" sortable="true"></igc-column>
+                <igc-column id="play" header="Play" width="100px" filterable="false"></igc-column>
+              </igc-row-island>
+            </igc-row-island>
+
+            <igc-paginator per-page="10"></igc-paginator>
+          </igc-hierarchical-grid>
+        </div>
+      </div>
+    </div>
+
+    <!-- This script is needed only for parcel and it will be excluded for webpack -->
+    <% if (false) { %><script src="src/index.ts"></script><% } %>
+  </body>
+</html>
