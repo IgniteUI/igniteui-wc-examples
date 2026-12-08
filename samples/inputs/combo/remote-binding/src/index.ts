@@ -15,7 +15,9 @@ type RequestStatus = 'pending' | 'done' | 'cancelled' | 'error';
 interface LogEntry {
     title: string;
     status: RequestStatus;
-    /** The short result on the right: "200 · 20 items · count 77", "pending…" or "cancelled". */
+    /** The HTTP status code of a finished request, shown in a badge. */
+    code?: number;
+    /** The short result on the right, after the code badge: "· 20 items", "pending…" or "cancelled". */
     result: string;
     /** The request URL. */
     detail: string;
@@ -91,14 +93,17 @@ export class ComboRemoteBinding {
 
             // A first page sets the total, and a next page adds to the loaded items.
             entry.status = 'done';
-            entry.result = `200 · ${items.length} ${items.length === 1 ? 'item' : 'items'}${startIndex ? '' : ` · count ${totalCount}`}`;
+            entry.code = status;
+            entry.result = `· ${items.length} ${items.length === 1 ? 'item' : 'items'}`;
             if (!startIndex) {
                 this.loadedSearch = searchText;
             }
             return { items, totalCount };
         } catch (error) {
+            // A request that got no response, such as a network error, has no status code to show.
             entry.status = signal.aborted ? 'cancelled' : 'error';
-            entry.result = signal.aborted ? 'cancelled' : status ? `${status} · failed` : 'failed';
+            entry.code = signal.aborted ? undefined : status || undefined;
+            entry.result = signal.aborted ? 'cancelled' : status ? '' : 'failed';
             throw error;
         } finally {
             if (entry === this.latest) {
@@ -202,7 +207,18 @@ export class ComboRemoteBinding {
             const result = document.createElement('span');
             result.className = 'log-result';
             result.dataset.status = entry.status;
-            result.textContent = entry.result;
+            if (entry.code) {
+                const code = document.createElement('igc-badge');
+                code.className = 'log-code';
+                code.variant = entry.code < 400 ? 'success' : 'warning';
+                code.textContent = `${entry.code}`;
+                result.append(code);
+            }
+            if (entry.result) {
+                const text = document.createElement('span');
+                text.textContent = entry.result;
+                result.append(text);
+            }
 
             const detail = document.createElement('code');
             detail.className = 'log-detail';
