@@ -148,6 +148,7 @@ export class Sample {
         column('location').bodyTemplate = this.locationTemplate;
         column('actions').bodyTemplate = this.actionsTemplate;
 
+        grid.addEventListener('columnInit', ({ detail }) => this.pinNameWhileWide(detail));
         grid.addEventListener('rowEditEnter', (event) => this.keepTotalsReadOnly(event));
         grid.addEventListener('rowEditDone', () => this.refreshTotals());
         exporter.addEventListener('exportStarted', this.excludeActions);
@@ -158,7 +159,7 @@ export class Sample {
         return html`
             <div class="name">
                 ${item.Photo
-                    ? html`<igc-avatar class="name__avatar" shape="rounded" src=${item.Photo} alt=""></igc-avatar>`
+                    ? html`<igc-avatar class="name__avatar" shape="rounded" src=${item.Photo} alt="" aria-hidden="true"></igc-avatar>`
                     : html`
                         <igc-avatar class="name__avatar name__avatar--group" shape="rounded" aria-hidden="true">
                             <igc-icon class="name__icon" name=${item.Icon!} collection="team-workload"></igc-icon>
@@ -179,9 +180,14 @@ export class Sample {
         </div>
     `;
 
+    /**
+     * Screen readers read the projects as one line of text. The chips only show them: they are inert, and their labels
+     * are hidden as well, because Chrome still adds the text of an inert chip to the cell.
+     */
     public projectsTemplate = ({ cell }: IgcCellTemplateContext) => html`
         <div class="projects">
-            ${(cell.value as string).split(', ').map((project) => html`<igc-chip class="project-chip" outlined tabindex="-1">${project}</igc-chip>`)}
+            <span class="projects__text">${cell.value}</span>
+            ${(cell.value as string).split(', ').map((project) => html`<igc-chip class="project-chip" outlined inert><span aria-hidden="true">${project}</span></igc-chip>`)}
         </div>
     `;
 
@@ -244,6 +250,30 @@ export class Sample {
             </div>
         `;
     };
+
+    /**
+     * Pins Name only while the grid is at least 600 px wide: on a narrower grid, such as on a phone, the pinned column
+     * would leave no room to scroll the others into view. The first state is set as the column initializes, so that the
+     * grid renders it from the start. After that, the pin changes only when the width crosses 600 px, so a pin or unpin
+     * from the toolbar stays until then, and in the next frame, once the grid has taken its new width. It sets the
+     * column that columnInit gives: after the toolbar has changed the column, the igc-column element ignores pinned.
+     */
+    private pinNameWhileWide(column: IgcColumnComponent): void {
+        if (column.field !== 'Name') {
+            return;
+        }
+        let wide = this.grid.offsetWidth >= 600;
+        column.pinned = wide;
+        new ResizeObserver(([entry]) => {
+            const isWide = entry.contentRect.width >= 600;
+            if (isWide !== wide) {
+                wide = isWide;
+                requestAnimationFrame(() => {
+                    column.pinned = isWide;
+                });
+            }
+        }).observe(this.grid);
+    }
 
     /** Departments and teams show totals, so their rows don't enter edit mode (double click, Enter or F2). */
     private keepTotalsReadOnly({ detail }: CustomEvent<IgcGridEditEventArgs>): void {
