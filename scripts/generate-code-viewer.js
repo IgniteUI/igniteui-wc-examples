@@ -44,8 +44,9 @@ const SAMPLES_ROOT  = path.join(REPO_ROOT, 'samples');
 const OUTPUT_ROOT   = path.join(REPO_ROOT, 'public', 'assets', 'code-viewer');
 const TEMPLATE_DIR  = path.join(__dirname, 'sample-template');
 
-// File extensions that are included in the code-viewer JSON
-const INCLUDE_EXTS  = new Set(['.ts', '.css', '.html', '.json']);
+// File extensions that are included in the code-viewer JSON. .js covers a
+// vendored library a sample imports (odatajs), .scss a Sass sample's styles.
+const INCLUDE_EXTS  = new Set(['.ts', '.css', '.scss', '.html', '.json', '.js']);
 
 // Files to always skip
 const SKIP_FILES    = new Set(['typedecls.d.ts', 'package-lock.json']);
@@ -55,6 +56,11 @@ const SAMPLE_CONFIG_FILES = ['postcss.config.mjs', 'tailwind.config.cjs'];
 
 // Packages a Tailwind sample (one with postcss.config.mjs) needs at build time.
 const TAILWIND_DEV_DEPS = ['@tailwindcss/postcss', 'postcss', 'tailwindcss'];
+
+// Packages a Sass sample (one with a .scss file in src/) needs at build time.
+// The webpack template's .scss rule uses sass-loader, which the root doesn't
+// install; sass comes from the root package.json.
+const SASS_DEV_DEPS = { sass: null, 'sass-loader': '^16.0.6' };
 
 // Entry points that need a package's optional peers, which the peer walk skips.
 const SUBPATH_PEERS = {
@@ -112,8 +118,8 @@ function versionOf(name, unknown) {
 
 // import x from 'pkg' / import 'pkg' / export … from 'pkg' / import('pkg') / require('pkg')
 const IMPORT_RE = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)|require\(\s*['"]([^'"]+)['"]\s*\)/g;
-// @import "pkg/…" in CSS
-const CSS_IMPORT_RE = /@import\s+(?:url\()?\s*['"]~?([^'"]+)['"]/g;
+// @import "pkg/…" in CSS; @use and @forward "pkg/…" in Sass
+const CSS_IMPORT_RE = /@(?:import|use|forward)\s+(?:url\()?\s*['"]~?([^'"]+)['"]/g;
 
 const packageOf = spec => spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
 const isBare    = spec => !/^(\.|\/|[a-z]+:)/i.test(spec);
@@ -134,7 +140,8 @@ async function importedPackages(srcDir) {
     for (const re of [IMPORT_RE, CSS_IMPORT_RE]) {
       for (const match of text.matchAll(re)) {
         const spec = match.slice(1).find(Boolean);
-        if (!spec || !isBare(spec)) continue;
+        // Sass built-in modules, e.g. @use 'sass:list'
+        if (!spec || !isBare(spec) || spec.startsWith('sass:')) continue;
         packages.add(publicName(packageOf(spec)));
         for (const peer of SUBPATH_PEERS[spec] ?? []) packages.add(peer);
       }
@@ -176,6 +183,11 @@ async function samplePackageJson(folderPath, slug, unknown) {
       if (!(pkg in deps)) devDeps[pkg] = versionOf(pkg, unknown);
     }
   }
+  if ((await listFiles(path.join(folderPath, 'src'))).some(f => f.endsWith('.scss'))) {
+    for (const [pkg, version] of Object.entries(SASS_DEV_DEPS)) {
+      if (!(pkg in deps)) devDeps[pkg] = version ?? versionOf(pkg, unknown);
+    }
+  }
 
   return {
     ...TEMPLATE_PKG,
@@ -198,6 +210,7 @@ function entry(filePath, content, ext, header, isMain) {
 /** The fileHeader label, shown as the tab title in the code viewer. */
 function getFileHeader(filePath, ext) {
   if (ext === 'css')  return 'css';
+  if (ext === 'scss') return 'scss';
   if (ext === 'html') return 'html';
   if (path.basename(filePath) === 'index.ts') return 'ts';
   // Data/utility files get a "DATA" header
@@ -230,7 +243,7 @@ async function collectSampleFiles(folderPath, slug, unknown) {
     const ext     = path.extname(file).slice(1).toLowerCase();
     const relPath = `src/${file}`;
     const header  = getFileHeader(relPath, ext);
-    const item    = entry(relPath, content, ext, header, ext === 'css' || ext === 'ts');
+    const item    = entry(relPath, content, ext, header, ext === 'css' || ext === 'scss' || ext === 'ts');
     (header === 'DATA' ? dataFileItems : items).push(item);
   }
 

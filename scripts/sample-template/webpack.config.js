@@ -64,6 +64,26 @@ module.exports = (env, argv) => {
                         : ['style-loader', 'css-loader']
                 },
                 {
+                    // Sass samples; the generator adds sass and sass-loader to their package.json.
+                    test: /\.scss$/,
+                    sideEffects: true,
+                    use: [
+                        'style-loader',
+                        'css-loader',
+                        {
+                            loader: 'sass-loader',
+                            options: {
+                                sassOptions: {
+                                    // Warnings from igniteui-theming itself, not the sample.
+                                    quietDeps: true,
+                                    silenceDeprecations: ['color-functions', 'if-function'],
+                                    loadPaths: [path.resolve(__dirname, 'node_modules')]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
                     test: /worker\.(ts|js)$/,
                     use: [
                         { loader: 'worker-loader' },
