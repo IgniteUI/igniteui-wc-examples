@@ -212,8 +212,11 @@ igc-combo {
 ## Platform: Web Components
 
 Style components through `::part()` and their CSS variables. A component's markup is in its shadow
-DOM, so a descendant selector does not reach it. Look the parts and the variables up with
-`get_component_design_tokens` rather than guessing them, and set only layout through them.
+DOM, so a descendant selector does not reach it. Look the variables up with
+`get_component_design_tokens`, and the parts in the `cssParts` of the element in
+`node_modules/igniteui-webcomponents/custom-elements.json` or in its API reference, rather than
+guessing them, and set only layout through them. The grids from `igniteui-webcomponents-grids` have
+no parts, so style them through their CSS variables alone.
 
 Wrong: a descendant selector that cannot reach into the shadow DOM.
 
@@ -232,11 +235,12 @@ igc-color-picker::part(color-picker) {
 }
 ```
 
-The theme import at the top of `src/index.ts`, such as
-`import 'igniteui-webcomponents/themes/light/bootstrap.css';`, is not a forced theme. The samples
-browser turns it into the `<link data-ig-theme>` that the docs picker re-points, and the sample
-needs it to run on its own. Keep that one import in that shape. Do not import a theme anywhere
-else, and do not call `configureTheme`.
+The theme imports at the top of `src/index.ts`, such as
+`import 'igniteui-webcomponents/themes/light/bootstrap.css';`, and in a grid sample
+`import 'igniteui-webcomponents-grids/grids/themes/light/bootstrap.css';` alone or next to it, are
+not a forced theme. The samples browser turns each of them into a `<link data-ig-theme>` that the
+docs picker re-points, and the sample needs them to run on its own. Keep the theme imports the
+sample has, in that shape. Do not import a theme anywhere else, and do not call `configureTheme`.
 
 The samples browser puts the `ig-typography` class on `<body>`, but a sample also runs on its own,
 so put the class on the sample root when the sample uses a typography class.
@@ -248,7 +252,6 @@ Components, React and Blazor. The repo configures it for VS Code in `.vscode/mcp
 Claude Code in `.mcp.json`, both starting it with `npx -y igniteui-theming igniteui-theming-mcp`.
 If its tools are not available, ask the user to enable the server and reload the editor.
 
-- Call `detect_platform` once first, or pass `webcomponents` as the platform.
 - Look up the CSS variables of a component with `get_component_design_tokens` instead of guessing
   their names.
 - Look up a palette color with `get_color`, for example `{ color: "success", variant: "500" }`,
