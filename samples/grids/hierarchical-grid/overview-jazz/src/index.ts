@@ -290,7 +290,7 @@ export class Sample {
                 ${cell.value}
             </igc-chip>
         `
-        : html``;
+        : html`<span class="award--none">No awards</span>`;
 
     public formatTemplate = ({ cell }: IgcCellTemplateContext) => html`
         <div class="format-chips">
