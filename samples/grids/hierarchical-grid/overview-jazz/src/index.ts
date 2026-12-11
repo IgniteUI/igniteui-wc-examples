@@ -49,6 +49,24 @@ for (const name of Object.keys(icons)) {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+/** The theme's colour variants of the style and award chips; Vocal Jazz and Nominated keep the default chip. */
+const chipVariants: Record<string, IgcChipComponent['variant']> = {
+    'Afro Jazz': 'warning',
+    'Cool Jazz': 'primary',
+    'Latin Jazz': 'danger',
+    'Jazz Fusion': 'success',
+    'Grammy winner': 'warning'
+};
+
+/** The theme's colour variants of the status and song type dots. */
+const dotVariants: Record<string, IgcBadgeComponent['variant']> = {
+    'On Tour': 'success',
+    'In Studio': 'info',
+    'On Break': 'warning',
+    Vocal: 'success',
+    Instrumental: 'info'
+};
+
 /** "Nov 5 – Dec 19, 2026"; the start takes its own year when the tour runs into the next one. */
 function formatTourDates(start: Date, end: Date): string {
     const day = (date: Date) => `${MONTHS[date.getMonth()]} ${date.getDate()}`;
@@ -194,12 +212,12 @@ export class Sample {
     };
 
     public styleTemplate = ({ cell }: IgcCellTemplateContext) => html`
-        <igc-chip class="style-chip" data-style=${cell.value} outlined tabindex="-1">${cell.value}</igc-chip>
+        <igc-chip class="style-chip" .variant=${chipVariants[cell.value]} outlined tabindex="-1">${cell.value}</igc-chip>
     `;
 
     public statusTemplate = ({ cell }: IgcCellTemplateContext) => html`
         <div class="status">
-            <igc-badge class="status__dot" data-status=${cell.value} dot aria-hidden="true"></igc-badge>
+            <igc-badge class="status__dot" .variant=${dotVariants[cell.value]} dot aria-hidden="true"></igc-badge>
             <span class="status__text">${cell.value}</span>
         </div>
     `;
@@ -285,7 +303,7 @@ export class Sample {
 
     public awardTemplate = ({ cell }: IgcCellTemplateContext) => cell.value
         ? html`
-            <igc-chip class="award-chip" data-award=${cell.value} outlined tabindex="-1">
+            <igc-chip class="award-chip" data-award=${cell.value} .variant=${chipVariants[cell.value]} outlined tabindex="-1">
                 <igc-icon slot="prefix" name="star" collection="material" aria-hidden="true"></igc-icon>
                 ${cell.value}
             </igc-chip>
@@ -326,7 +344,7 @@ export class Sample {
 
     public typeTemplate = ({ cell }: IgcCellTemplateContext) => html`
         <div class="status">
-            <igc-badge class="status__dot" data-type=${cell.value} dot aria-hidden="true"></igc-badge>
+            <igc-badge class="status__dot" .variant=${dotVariants[cell.value]} dot aria-hidden="true"></igc-badge>
             <span class="status__text">${cell.value}</span>
         </div>
     `;
