@@ -1,0 +1,77 @@
+/* shared styles are loaded from: */
+/* https://dl.infragistics.com/x/css/samples/shared.v8.css */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
+
+igc-card {
+    width: 100%;
+    max-width: 32rem;
+}
+
+igc-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sample h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--ig-gray-900);
+}
+
+.muted {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--ig-gray-700);
+}
+
+.invite-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+igc-copy-to-clipboard {
+    flex: 1;
+    min-width: 0;
+}
+
+.value {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ig-gray-300);
+    border-radius: 0.25rem;
+    background: var(--ig-surface-500);
+    font-size: 0.875rem;
+    color: var(--ig-gray-900);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+igc-button {
+    flex: none;
+    min-width: 8rem;
+}
+
+.result {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--ig-error-500);
+}
+
+.result:empty {
+    display: none;
+}
+
+@media (width < 420px) {
+    .invite-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

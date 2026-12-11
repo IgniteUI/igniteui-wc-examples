@@ -1,0 +1,59 @@
+/* shared styles are loaded from: */
+/* https://dl.infragistics.com/x/css/samples/shared.v8.css */
+
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.caption {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--ig-gray-600);
+}
+
+igc-copy-to-clipboard {
+    --ig-copy-to-clipboard-success-foreground: var(--ig-success-500);
+    --ig-copy-to-clipboard-success-border-color: var(--ig-success-500);
+    --ig-copy-to-clipboard-error-foreground: var(--ig-error-500);
+    --ig-copy-to-clipboard-error-border-color: var(--ig-error-500);
+
+    border-radius: 0.25rem;
+    outline: 1px solid var(--ig-gray-300);
+    background: var(--ig-surface-500);
+}
+
+igc-copy-to-clipboard::part(button) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+igc-copy-to-clipboard:state(ig-success) {
+    outline: 2px solid var(--ig-success-500);
+}
+
+igc-copy-to-clipboard:state(ig-error) {
+    outline: 2px solid var(--ig-error-500);
+}
+
+.value {
+    padding: 1rem 3.75rem 1rem 1.25rem;
+    font: 600 0.9375rem / 1.5 ui-monospace, Menlo, Consolas, monospace;
+    letter-spacing: 0.05em;
+    color: var(--ig-gray-900);
+}
+
+@media (width < 520px) {
+    .container {
+        flex-direction: column;
+    }
+}

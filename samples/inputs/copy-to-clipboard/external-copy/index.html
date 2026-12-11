@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Copy to Clipboard External Copy</title>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="https://dl.infragistics.com/x/img/browsers/wc.png">
+    <link rel="stylesheet" href="https://dl.infragistics.com/x/css/samples/shared.v8.css" type="text/css" />
+</head>
+
+<body>
+    <div id="root">
+        <div class="container sample">
+            <igc-card>
+                <igc-card-content>
+                    <h2>Invite people to your workspace</h2>
+                    <p class="muted">Anyone with the link can join as a viewer.</p>
+                    <div class="invite-row">
+                        <igc-copy-to-clipboard id="inviteLink" disable-interaction>
+                            <div class="value">https://example.com/join/k7qm2xpa</div>
+                        </igc-copy-to-clipboard>
+                        <igc-button command="--copy" commandfor="inviteLink">
+                            <igc-icon slot="prefix" name="copy" collection="material"></igc-icon>
+                            <span id="copyLabel">Copy link</span>
+                        </igc-button>
+                    </div>
+                    <p id="copyResult" class="result" role="status"></p>
+                </igc-card-content>
+            </igc-card>
+        </div>
+    </div>
+    <!-- This script is needed only for parcel and it will be excluded for webpack -->
+    <% if (false) { %>
+        <script src="src/index.ts"></script>
+        <% } %>
+
+</body>
+
+</html>
