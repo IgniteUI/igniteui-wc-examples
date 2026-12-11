@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Skeleton Tailwind Styling</title>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="https://dl.infragistics.com/x/img/browsers/wc.png">
+    <link rel="stylesheet" href="https://dl.infragistics.com/x/css/samples/shared.v8.css" type="text/css" />
+</head>
+
+<body>
+    <div id="root">
+        <div class="container sample">
+            <section class="revenue-tile" aria-labelledby="revenue-title">
+                <igc-skeleton loading class="!light-skeleton ![--ig-skeleton-shape-color:var(--color-orange-300)] ![--ig-skeleton-border-radius:0.375rem]">
+                    <div class="tile-body">
+                        <h3 id="revenue-title" class="tile-title">Revenue</h3>
+                        <div class="tile-figures">
+                            <span class="tile-value">$48,250</span>
+                            <span class="tile-change">+12.4%</span>
+                        </div>
+                        <span class="tile-note">vs. the 30 days before</span>
+                        <svg class="tile-spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+                            <polyline points="0,26 14,22 28,24 42,15 57,18 71,9 85,12 100,3" vector-effect="non-scaling-stroke"></polyline>
+                        </svg>
+                    </div>
+                </igc-skeleton>
+            </section>
+        </div>
+    </div>
+    <!-- This script is needed only for parcel and it will be excluded for webpack -->
+    <% if (false) { %>
+        <script src="src/index.ts"></script>
+        <% } %>
+</body>
+</html>

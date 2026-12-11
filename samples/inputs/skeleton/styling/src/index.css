@@ -1,0 +1,52 @@
+/* shared styles are loaded from: */
+/* https://dl.infragistics.com/x/css/samples/shared.v8.css */
+
+.custom-skeleton {
+    --ig-skeleton-shape-color: #cfbdf0;
+    --ig-skeleton-border-radius: 0.75rem;
+
+    inline-size: 100%;
+    max-inline-size: 22rem;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.team {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.team li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+igc-avatar {
+    flex: none;
+}
+
+.person {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.name {
+    font-weight: 600;
+    color: var(--ig-gray-900);
+}
+
+.role,
+.status {
+    font-size: 0.875rem;
+    color: var(--ig-gray-600);
+}

@@ -1,0 +1,61 @@
+/* shared styles are loaded from: */
+/* https://dl.infragistics.com/x/css/samples/shared.v8.css */
+
+.snippet-light {
+    --ig-copy-to-clipboard-foreground: #8b5bb1;
+    --ig-copy-to-clipboard-background: #ffffff;
+    --ig-copy-to-clipboard-border-color: #d9c6e8;
+    --ig-copy-to-clipboard-hover-foreground: #ffffff;
+    --ig-copy-to-clipboard-hover-background: #8b5bb1;
+    --ig-copy-to-clipboard-active-foreground: #ffffff;
+    --ig-copy-to-clipboard-active-background: #6f4790;
+    --ig-copy-to-clipboard-success-foreground: #ffffff;
+    --ig-copy-to-clipboard-success-background: #3fa845;
+    --ig-copy-to-clipboard-success-border-color: #3fa845;
+
+    background: #f6f0fa;
+    border: 1px solid #d9c6e8;
+    color: #3b2550;
+}
+
+.snippet-dark {
+    --ig-copy-to-clipboard-foreground: #a9b8cc;
+    --ig-copy-to-clipboard-background: #13284f;
+    --ig-copy-to-clipboard-border-color: #2c4675;
+    --ig-copy-to-clipboard-hover-foreground: #0b1b3a;
+    --ig-copy-to-clipboard-hover-background: #ffd166;
+    --ig-copy-to-clipboard-active-foreground: #0b1b3a;
+    --ig-copy-to-clipboard-active-background: #f4b93e;
+    --ig-copy-to-clipboard-success-foreground: #0b1b3a;
+    --ig-copy-to-clipboard-success-background: #5ccf8c;
+    --ig-copy-to-clipboard-success-border-color: #5ccf8c;
+
+    background: #0b1b3a;
+    color: #e3edfb;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+igc-copy-to-clipboard {
+    width: 100%;
+    max-width: 40rem;
+    padding: 1.25rem 4rem 1.25rem 1.25rem;
+    border-radius: 0.5rem;
+}
+
+igc-copy-to-clipboard::part(button) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+pre {
+    margin: 0;
+    font: 0.875rem / 1.6 ui-monospace, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+}

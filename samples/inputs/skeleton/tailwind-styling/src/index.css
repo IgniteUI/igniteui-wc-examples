@@ -1,0 +1,73 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+/* shared styles are loaded from: */
+/* https://dl.infragistics.com/x/css/samples/shared.v8.css */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.revenue-tile {
+    box-sizing: border-box;
+    inline-size: 16rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: #ffedd5;
+    color: #431407;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.tile-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.tile-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: #9a3412;
+}
+
+.tile-figures {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.tile-value {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 2.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.tile-change {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: #fed7aa;
+    color: #7c2d12;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+}
+
+.tile-note {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #9a3412;
+}
+
+.tile-spark {
+    inline-size: 100%;
+    block-size: 2.5rem;
+    margin-block-start: 0.5rem;
+    fill: none;
+    stroke: #ea580c;
+    stroke-width: 2;
+}
