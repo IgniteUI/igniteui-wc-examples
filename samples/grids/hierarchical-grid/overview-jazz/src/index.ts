@@ -15,6 +15,7 @@ import {
     IgcIconComponent,
     IgcInputComponent,
     IgcLinearProgressComponent,
+    IgcRatingComponent,
     registerIconFromText
 } from 'igniteui-webcomponents';
 import { html } from 'lit-html';
@@ -23,7 +24,7 @@ import 'igniteui-webcomponents-grids/grids/themes/light/bootstrap.css';
 import 'igniteui-webcomponents/themes/light/bootstrap.css';
 import './index.css';
 
-defineComponents(IgcAvatarComponent, IgcBadgeComponent, IgcChipComponent, IgcIconButtonComponent, IgcIconComponent, IgcInputComponent, IgcLinearProgressComponent);
+defineComponents(IgcAvatarComponent, IgcBadgeComponent, IgcChipComponent, IgcIconButtonComponent, IgcIconComponent, IgcInputComponent, IgcLinearProgressComponent, IgcRatingComponent);
 
 // The Material icons of the toolbar and the cell templates, as SVG; they take the colour of the text.
 const icons: Record<string, string> = {
@@ -39,9 +40,7 @@ const icons: Record<string, string> = {
     repeat: '<svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>',
     search: '<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>',
     share: '<svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>',
-    star: '<svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',
-    star_border: '<svg viewBox="0 0 24 24"><path d="m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>',
-    star_half: '<svg viewBox="0 0 24 24"><path d="m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4V6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>'
+    star: '<svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'
 };
 for (const name of Object.keys(icons)) {
     registerIconFromText(name, icons[name], 'material');
@@ -96,11 +95,6 @@ function formatCount(count: number, noun: string): string {
 
 function formatRating(rating: number): string {
     return rating.toFixed(1);
-}
-
-/** The five star icons of a rating in halves. */
-function ratingStars(rating: number): string[] {
-    return [1, 2, 3, 4, 5].map((star) => (rating >= star ? 'star' : rating >= star - 0.5 ? 'star_half' : 'star_border'));
 }
 
 /** "WK" for "Wanjiru Kamau". */
@@ -204,8 +198,8 @@ export class Sample {
                     ? html`<igc-avatar class="artist__avatar" shape="circle" src=${artist.Photo} alt=""></igc-avatar>`
                     : html`<igc-avatar class="artist__avatar" shape="circle" initials=${initials(artist.Artist)} aria-hidden="true"></igc-avatar>`}
                 <div class="artist__text">
-                    <span class="artist__name">${artist.Artist}</span>
-                    <span class="artist__instrument">${artist.Instrument}</span>
+                    <span class="artist__name ig-typography__subtitle-2">${artist.Artist}</span>
+                    <span class="artist__instrument ig-typography__caption">${artist.Instrument}</span>
                 </div>
             </div>
         `;
@@ -231,7 +225,7 @@ export class Sample {
                     <span>${formatTourDates(artist.TourStart, artist.TourEnd)}</span>
                 </div>
             `
-            : html`<span class="tour-dates tour-dates--none">No dates announced</span>`;
+            : html`<span class="tour-dates tour-dates--none ig-typography__caption">No dates announced</span>`;
     };
 
     public grammyAwardsTemplate = ({ cell }: IgcCellTemplateContext) => {
@@ -239,7 +233,7 @@ export class Sample {
         return html`
             <div class="two-lines">
                 <span class="two-lines__primary">${formatCount(artist.GrammyWins, 'win')}</span>
-                <span class="two-lines__secondary">${formatCount(artist.GrammyNominations, 'nomination')}</span>
+                <span class="two-lines__secondary ig-typography__caption">${formatCount(artist.GrammyNominations, 'nomination')}</span>
             </div>
         `;
     };
@@ -249,14 +243,14 @@ export class Sample {
         return html`
             <div class="two-lines">
                 <span class="two-lines__primary">${formatListeners(artist.MonthlyListeners)}</span>
-                <span class="two-lines__secondary">${formatListenersChange(artist.ListenersChange)}</span>
+                <span class="two-lines__secondary ig-typography__caption">${formatListenersChange(artist.ListenersChange)}</span>
             </div>
         `;
     };
 
     public ratingTemplate = ({ cell }: IgcCellTemplateContext) => html`
         <div class="rating" role="img" aria-label=${`Rated ${formatRating(cell.value)} out of 5`}>
-            ${ratingStars(cell.value).map((star) => html`<igc-icon class="rating__star" data-star=${star} name=${star} collection="material"></igc-icon>`)}
+            <igc-rating class="rating__stars" value=${cell.value} readonly inert></igc-rating>
             <span class="rating__value" aria-hidden="true">${formatRating(cell.value)}</span>
         </div>
     `;
@@ -294,8 +288,8 @@ export class Sample {
                     ? html`<igc-avatar class="album__cover" shape="rounded" src=${album.Cover} alt=""></igc-avatar>`
                     : html`<igc-avatar class="album__cover" shape="rounded" aria-hidden="true"><igc-icon name="album" collection="material"></igc-icon></igc-avatar>`}
                 <div class="album__text">
-                    <span class="album__name">${album.Album}</span>
-                    <span class="album__label">${album.Label}</span>
+                    <span class="album__name ig-typography__subtitle-2">${album.Album}</span>
+                    <span class="album__label ig-typography__caption">${album.Label}</span>
                 </div>
             </div>
         `;
@@ -308,7 +302,7 @@ export class Sample {
                 ${cell.value}
             </igc-chip>
         `
-        : html`<span class="award--none">No awards</span>`;
+        : html`<span class="award--none ig-typography__caption">No awards</span>`;
 
     public formatTemplate = ({ cell }: IgcCellTemplateContext) => html`
         <div class="format-chips">
@@ -338,7 +332,7 @@ export class Sample {
     public titleTemplate = ({ cell }: IgcCellTemplateContext) => html`
         <div class="song-title">
             <igc-icon name="music_note" collection="material" aria-hidden="true"></igc-icon>
-            <span class="song-title__text">${cell.value}</span>
+            <span class="song-title__text ig-typography__subtitle-2">${cell.value}</span>
         </div>
     `;
 
