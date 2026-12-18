@@ -18,11 +18,17 @@
 
 <div class="container sample ig-typography">
 
-    <div class="container fill">
+    <div class="editing-controls" role="group" aria-label="Editing event cancellation">
+        <igc-switch name="rowEditEnter">cancel rowEditEnter</igc-switch>
+        <igc-switch name="cellEditEnter">cancel cellEditEnter</igc-switch>
+        <igc-switch name="cellEdit">cancel cellEdit</igc-switch>
+        <igc-switch name="rowEdit">cancel rowEdit</igc-switch>
+    </div>
+    <div class="editing-layout">
         <igc-tree-grid
         auto-generate="false"
         name="grid"
-        id="grid"
+        height="100%"
         id="grid"
         row-editable="true"
         primary-key="ID"
@@ -44,6 +50,12 @@
             editable="true">
             </igc-column>
         </igc-tree-grid>
+        <section class="event-panel" aria-labelledby="event-log-title">
+            <header><span id="event-log-title">Events execution sequence</span>
+                <igc-button id="clear-log" variant="flat"><span aria-hidden="true">&times;</span>&nbsp;Clear log</igc-button>
+            </header>
+            <div id="event-log" role="log" aria-labelledby="event-log-title" tabindex="0"></div>
+        </section>
     </div>
 </div>
 

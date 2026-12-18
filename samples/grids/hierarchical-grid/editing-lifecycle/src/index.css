@@ -1,3 +1,57 @@
 /* shared styles are loaded from: */
 /* https://dl.infragistics.com/x/css/samples/shared.v8.css */
 
+.editing-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+}
+
+.editing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    grid-template-rows: 550px;
+    gap: 8px;
+}
+
+.editing-layout > * {
+    min-width: 0;
+    min-height: 0;
+    box-shadow: 0 1px 4px #0003;
+}
+
+.event-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.event-panel header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid currentColor;
+}
+
+#event-log {
+    flex: 1;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+#event-log p {
+    margin: 8px 0;
+}
+
+@media (max-width: 680px) {
+    .editing-controls { justify-content: flex-start; }
+    .editing-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 340px 180px;
+    }
+}
