@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Copy to Clipboard Overview</title>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="https://dl.infragistics.com/x/img/browsers/wc.png">
+    <link rel="stylesheet" href="https://dl.infragistics.com/x/css/samples/shared.v8.css" type="text/css" />
+</head>
+
+<body>
+    <div id="root">
+        <div class="container sample">
+            <igc-card>
+                <igc-card-content>
+                    <h2>Your order has shipped</h2>
+                    <p class="muted">Order #48213 is on its way and should arrive in 3 to 5 business days.</p>
+                    <span class="label">Tracking number</span>
+                    <igc-copy-to-clipboard class="value" aria-label="Copy the tracking number">
+                        <code>NW48213-7745-9015</code>
+                    </igc-copy-to-clipboard>
+                    <span class="label">Shipping address</span>
+                    <igc-copy-to-clipboard class="snippet" format="preserve" aria-label="Copy the shipping address">
+                        <pre>Jane Cooper
+1200 Market Street, Apt 4B
+San Francisco, CA 94103
+United States</pre>
+                    </igc-copy-to-clipboard>
+                </igc-card-content>
+            </igc-card>
+        </div>
+    </div>
+    <!-- This script is needed only for parcel and it will be excluded for webpack -->
+    <% if (false) { %>
+        <script src="src/index.ts"></script>
+        <% } %>
+</body>
+</html>

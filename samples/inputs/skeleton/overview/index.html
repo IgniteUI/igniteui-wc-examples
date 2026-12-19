@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Skeleton Overview</title>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="https://dl.infragistics.com/x/img/browsers/wc.png">
+    <link rel="stylesheet" href="https://dl.infragistics.com/x/css/samples/shared.v8.css" type="text/css" />
+</head>
+
+<body>
+    <div id="root">
+        <div class="container sample">
+            <div class="controls">
+                <igc-button id="reloadButton" variant="outlined" disabled>Reload</igc-button>
+                <span id="status" class="status" role="status">Loading the room details…</span>
+            </div>
+            <igc-skeleton loading>
+                <igc-card>
+                    <igc-card-media>
+                        <img src="https://dl.infragistics.com/x/img/card/card-2.png" width="352" height="200" alt="A meeting room with a long table and chairs" />
+                    </igc-card-media>
+                    <igc-card-header>
+                        <igc-avatar slot="thumbnail" shape="circle" src="https://dl.infragistics.com/x/img/avatars/avatar-profile-04.png" alt="Daniel Park"></igc-avatar>
+                        <span slot="title">Book your meeting room</span>
+                        <span slot="subtitle">Hosted by Daniel Park</span>
+                    </igc-card-header>
+                    <igc-card-content>
+                        <p>A quiet room for eight people, with a screen, a whiteboard and video calls ready to go.</p>
+                    </igc-card-content>
+                    <igc-card-actions>
+                        <div class="card-actions" slot="start">
+                            <igc-button variant="flat">Book now</igc-button>
+                            <igc-button variant="flat">Details</igc-button>
+                        </div>
+                    </igc-card-actions>
+                </igc-card>
+            </igc-skeleton>
+        </div>
+    </div>
+    <!-- This script is needed only for parcel and it will be excluded for webpack -->
+    <% if (false) { %>
+        <script src="src/index.ts"></script>
+        <% } %>
+</body>
+</html>

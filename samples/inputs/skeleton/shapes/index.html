@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Skeleton Shapes</title>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="https://dl.infragistics.com/x/img/browsers/wc.png">
+    <link rel="stylesheet" href="https://dl.infragistics.com/x/css/samples/shared.v8.css" type="text/css" />
+</head>
+
+<body>
+    <div id="root">
+        <div class="container sample">
+            <div class="column">
+                <span class="caption">Loading</span>
+                <igc-skeleton loading animation="none">
+                    <igc-card>
+                        <igc-card-header>
+                            <igc-avatar slot="thumbnail" shape="circle" src="https://dl.infragistics.com/x/img/avatars/avatar-profile-06.png" alt="Sofia Rossi"></igc-avatar>
+                            <span slot="title">Sofia Rossi</span>
+                            <span slot="subtitle">UX Designer</span>
+                        </igc-card-header>
+                        <igc-card-content>
+                            <p>Designs onboarding flows and runs the weekly usability sessions with customers.</p>
+                            <div class="chips">
+                                <igc-chip>Research</igc-chip>
+                                <igc-chip>Figma</igc-chip>
+                            </div>
+                        </igc-card-content>
+                        <igc-card-actions>
+                            <igc-button slot="start" variant="outlined">Message</igc-button>
+                        </igc-card-actions>
+                    </igc-card>
+                </igc-skeleton>
+            </div>
+            <div class="column">
+                <span class="caption">Loaded</span>
+                <igc-skeleton>
+                    <igc-card>
+                        <igc-card-header>
+                            <igc-avatar slot="thumbnail" shape="circle" src="https://dl.infragistics.com/x/img/avatars/avatar-profile-06.png" alt="Sofia Rossi"></igc-avatar>
+                            <span slot="title">Sofia Rossi</span>
+                            <span slot="subtitle">UX Designer</span>
+                        </igc-card-header>
+                        <igc-card-content>
+                            <p>Designs onboarding flows and runs the weekly usability sessions with customers.</p>
+                            <div class="chips">
+                                <igc-chip>Research</igc-chip>
+                                <igc-chip>Figma</igc-chip>
+                            </div>
+                        </igc-card-content>
+                        <igc-card-actions>
+                            <igc-button slot="start" variant="outlined">Message</igc-button>
+                        </igc-card-actions>
+                    </igc-card>
+                </igc-skeleton>
+            </div>
+        </div>
+    </div>
+    <!-- This script is needed only for parcel and it will be excluded for webpack -->
+    <% if (false) { %>
+        <script src="src/index.ts"></script>
+        <% } %>
+</body>
+</html>

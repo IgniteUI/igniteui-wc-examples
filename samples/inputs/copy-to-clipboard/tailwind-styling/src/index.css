@@ -1,0 +1,57 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+/* shared styles are loaded from: */
+/* https://dl.infragistics.com/x/css/samples/shared.v8.css */
+
+.sample {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Aktiv Grotesk", sans-serif;
+}
+
+.wifi-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 24rem;
+    padding: 1.75rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(to bottom right, #134e4a, #0f2f2d);
+    color: #ffffff;
+}
+
+.sample h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.label {
+    margin-block-end: 0.5rem;
+    font-size: 0.875rem;
+    color: #ccfbf1;
+}
+
+.label:not(:first-of-type) {
+    margin-block-start: 1.25rem;
+}
+
+igc-copy-to-clipboard {
+    padding: 0.75rem 3.5rem 0.75rem 1.25rem;
+    border-radius: 1.5rem;
+    background: #ffffff;
+    color: #134e4a;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.25);
+}
+
+igc-copy-to-clipboard::part(button) {
+    --ig-contained-icon-button-border-radius: 50%;
+
+    opacity: 1;
+}

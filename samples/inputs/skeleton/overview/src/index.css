@@ -1,0 +1,50 @@
+/* shared styles are loaded from: */
+/* https://dl.infragistics.com/x/css/samples/shared.v8.css */
+
+.container.sample {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.status {
+    min-inline-size: 13rem;
+    font-size: 0.875rem;
+    color: var(--ig-gray-700);
+}
+
+igc-skeleton {
+    --ig-size: var(--ig-size-small);
+
+    inline-size: 100%;
+    max-inline-size: 360px;
+    min-inline-size: 220px;
+}
+
+igc-card-media img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 15 / 8;
+    object-fit: cover;
+}
+
+igc-card-content p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+}
