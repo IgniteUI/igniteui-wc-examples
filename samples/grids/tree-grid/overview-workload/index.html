@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sample | Ignite UI | Web Components | infragistics</title>
+    <meta charset="UTF-8" />
+
+    <link rel="shortcut icon" href="https://dl.infragistics.com/x/img/browsers/wc.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Kanit&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium Web" />
+    <link rel="stylesheet" href="https://dl.infragistics.com/x/css/samples/shared.v8.css" />
+    <link rel="stylesheet" href="/src/index.css" type="text/css" />
+  </head>
+
+  <body>
+    <div id="root">
+      <div class="container ig-typography">
+        <div class="container fill">
+          <igc-tree-grid
+            id="grid"
+            class="workload-grid"
+            primary-key="ID"
+            foreign-key="ParentID"
+            expansion-depth="0"
+            row-height="51"
+            row-selection="multipleCascade"
+            row-editable="true"
+            allow-filtering="true"
+            filter-mode="excelStyleFilter"
+            moving="true">
+            <igc-grid-toolbar>
+              <igc-grid-toolbar-title>Team workload</igc-grid-toolbar-title>
+              <igc-grid-toolbar-actions>
+                <igc-grid-toolbar-hiding></igc-grid-toolbar-hiding>
+                <igc-grid-toolbar-pinning></igc-grid-toolbar-pinning>
+                <igc-grid-toolbar-exporter id="exporter"></igc-grid-toolbar-exporter>
+              </igc-grid-toolbar-actions>
+            </igc-grid-toolbar>
+
+            <igc-column id="name" field="Name" header="Name" width="324px" sortable="true" editable="false"></igc-column>
+            <igc-column id="status" field="Status" header="Status" width="139px" sortable="true" editable="false"></igc-column>
+            <igc-column id="projects" field="Projects" header="Projects" width="150px" sortable="true" editable="false"></igc-column>
+            <igc-column field="Remote" header="Remote" data-type="boolean" width="116px" sortable="true" editable="false"></igc-column>
+            <igc-column id="workload" field="Workload" header="Workload" data-type="number" header-classes="text-header" width="176px" sortable="true" editable="false"></igc-column>
+            <igc-column id="allocated" field="Allocated" header="Allocated" data-type="number" width="128px" sortable="true" editable="true"></igc-column>
+            <igc-column id="capacity" field="Capacity" header="Capacity" data-type="number" width="128px" sortable="true" editable="false"></igc-column>
+            <igc-column id="weeklyHours" field="WeeklyHours" header="Weekly hours" width="148px" filterable="false" editable="false"></igc-column>
+            <igc-column field="Tasks" header="Tasks" data-type="number" width="104px" sortable="true" editable="false"></igc-column>
+            <igc-column id="performance" field="Performance" header="Performance" data-type="number" header-classes="text-header" width="164px" sortable="true" editable="false"></igc-column>
+            <igc-column id="location" field="Location" header="Location" width="132px" sortable="true" editable="false"></igc-column>
+            <igc-column id="actions" header="Actions" width="84px" filterable="false" editable="false"></igc-column>
+
+            <igc-paginator per-page="50"></igc-paginator>
+          </igc-tree-grid>
+        </div>
+      </div>
+    </div>
+
+    <!-- This script is needed only for parcel and it will be excluded for webpack -->
+    <% if (false) { %><script src="src/index.ts"></script><% } %>
+  </body>
+</html>
