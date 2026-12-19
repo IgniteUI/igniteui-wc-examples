@@ -20,19 +20,21 @@ In this folder, you will find individual **samples** on how to use the [IgniteUI
 
 > **_NOTE:_** You should use [master](https://github.com/IgniteUI/igniteui-wc-examples/tree/master) branch of this repository if you want to run samples on your computer. Use the [vnext](https://github.com/IgniteUI/igniteui-wc-examples/tree/vnext) branch only when you want to contribute new samples to this repository.
 
-## Instructions
+## Sample structure
 
-Follow these instructions to run individual sample:
+Each sample folder, `samples/{group}/{component}/{name}/`, holds only the sample's own files:
 
-- git checkout master
+- `index.html`: the sample markup
+- `src/index.ts`: the sample code
+- `src/index.css`, plus any data or helper files the sample imports
 
-- in VS Code, open a folder with existing sample, e.g.
-```
-./samples/charts/category-chart/axis-options/
-```
+The project files (`package.json`, `tsconfig.json`, `webpack.config.js`) are not stored per sample. They come from
+[../scripts/sample-template/](../scripts/sample-template/) when `npm run generate:code-viewer` builds the files that the
+documentation opens in StackBlitz. `npm run check` fails when a sample folder holds any other file at its top level.
 
-- type `npm install` command in terminal window
+Many samples are exported from [igniteui-xplat-examples](https://github.com/IgniteUI/igniteui-xplat-examples), whose
+template is a full project. An export should bring only `index.html` and `src/`; if it adds project files to a sample
+folder, delete them.
 
-- type `npm run start` command in terminal window
-
-Also, you can run each sample on Code Sandbox website by clicking on the `Edit on CodeSandbox` button in a readme file of sample project, .e.g. [./samples/charts/category-chart/overview/README.md](./samples/charts/category-chart/overview/README.md)
+To run the samples locally, run `npm install` and `npm run dev` from the repository root. See the
+[root README](../README.md) for details.
